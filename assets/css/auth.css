@@ -1,0 +1,50 @@
+.header-tools { display: flex; align-items: center; gap: 19px; }
+.account-menu { position: relative; z-index: 30; }
+.account-trigger {
+  display: grid; width: 43px; height: 43px; place-items: center; padding: 0;
+  border: 1px solid rgba(222,244,232,.2); border-radius: 50%;
+  color: #f1f8f3; background: rgba(17,48,39,.86); cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2); transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.account-trigger:hover, .account-trigger[aria-expanded="true"] { transform: translateY(-2px); border-color: rgba(244,119,33,.7); background: rgba(24,62,49,.98); }
+.account-trigger-avatar { display: grid; width: 100%; height: 100%; place-items: center; overflow: hidden; border-radius: inherit; font-size: .95rem; font-weight: 850; }
+.account-trigger-avatar svg { width: 20px; height: 20px; }
+.account-trigger-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account-popover {
+  position: absolute; top: calc(100% + 12px); right: 0; width: min(300px, calc(100vw - 32px));
+  padding: 16px; border: 1px solid rgba(221,244,230,.16); border-radius: 16px;
+  background: rgba(7,27,23,.98); box-shadow: 0 20px 60px rgba(0,0,0,.48); backdrop-filter: blur(20px);
+  animation: accountPopoverIn .18s ease both;
+}
+.account-popover[hidden] { display: none; }
+.account-popover::before { content: ""; position: absolute; top: -6px; right: 15px; width: 11px; height: 11px; transform: rotate(45deg); border-top: 1px solid rgba(221,244,230,.16); border-left: 1px solid rgba(221,244,230,.16); background: #071b17; }
+.account-popover-heading { margin: 0 0 11px; color: #8ca99a; font-size: .62rem; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+.account-identity { padding: 0 0 13px; margin-bottom: 12px; border-bottom: 1px solid rgba(221,244,230,.11); }
+.account-name { overflow-wrap: anywhere; color: #f1f8f3; font-size: .9rem; font-weight: 850; }
+.account-handle { margin-top: 4px; overflow-wrap: anywhere; color: #9bb2a6; font-size: .73rem; }
+.account-email { margin-top: 4px; overflow-wrap: anywhere; color: #7d9889; font-size: .68rem; }
+.account-status { min-height: 17px; margin: 9px 0 0; color: #94ad9f; font-size: .69rem; line-height: 1.5; }
+.account-status[data-kind="error"] { color: #ff9a86; }
+.account-status[data-kind="success"] { color: #83dba0; }
+.account-signin, .account-signout {
+  display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: center; gap: 9px;
+  margin-top: 7px; padding: 0 13px; border: 1px solid transparent; border-radius: 11px;
+  color: #fff; background: linear-gradient(135deg, #f5822d, #df641c); font: 800 .78rem var(--font-body); cursor: pointer;
+  transition: transform .18s ease, filter .18s ease;
+}
+.account-signin:hover, .account-signout:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.account-signout { border-color: rgba(221,244,230,.14); color: #d6e5dc; background: rgba(255,255,255,.055); }
+.account-manage { display: block; margin-top: 12px; color: #9bb2a6; font-size: .68rem; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
+@keyframes accountPopoverIn { from { opacity: 0; transform: translateY(-5px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 520px) {
+  .header-tools { gap: 9px; }
+  .header-note { max-width: 126px; font-size: .46rem; letter-spacing: .08em; }
+  .account-trigger { width: 39px; height: 39px; }
+}
+@media (max-width: 390px) {
+  .header-note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .account-popover { animation: none; }
+  .account-trigger, .account-signin, .account-signout { transition-duration: .01ms !important; }
+}

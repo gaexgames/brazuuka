@@ -13,7 +13,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/auth.css">
   <link rel="stylesheet" href="/assets/css/loja.css">
+  <script src="/assets/js/auth-config.js" defer></script>
+  <script src="/assets/js/auth.js" defer></script>
   <script src="/assets/js/loja.js" defer></script>
 </head>
 <body id="top" class="store-page">
@@ -25,7 +28,26 @@
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
         <span class="brand-name">brazuuka<span class="brand-period">.</span></span>
       </a>
-      <div class="header-note"><span class="status-dot"></span> UMA LOJA DE JOGOS BRASILEIRA</div>
+      <div class="header-tools">
+        <div class="header-note"><span class="status-dot"></span> UMA LOJA DE JOGOS BRASILEIRA</div>
+        <div class="account-menu" data-account-root>
+          <button class="account-trigger" data-account-trigger type="button" aria-label="Abrir conta e entrar com GaexID" aria-haspopup="true" aria-expanded="false">
+            <span class="account-trigger-avatar" data-account-avatar><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"></path></svg></span>
+          </button>
+          <div class="account-popover" data-account-popover hidden>
+            <p class="account-popover-heading">Sua conta Brazuuka</p>
+            <div class="account-identity" data-account-identity hidden>
+              <div class="account-name" data-account-name>Conta GaexID</div>
+              <div class="account-handle" data-account-handle></div>
+              <div class="account-email" data-account-email></div>
+            </div>
+            <button class="account-signin" data-account-signin type="button">Entrar com GaexID <span aria-hidden="true">→</span></button>
+            <button class="account-signout" data-account-signout type="button" hidden>Sair da conta</button>
+            <p class="account-status" data-account-status role="status" aria-live="polite"></p>
+            <a class="account-manage" href="https://gaexstudio.com.br/gaexid/" target="_blank" rel="noopener noreferrer">Gerenciar minha GaexID</a>
+          </div>
+        </div>
+      </div>
     </header>
 
     <main class="store-main">
