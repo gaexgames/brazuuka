@@ -5,7 +5,7 @@
 window.BRAZUUKA_AUTH_CONFIG = Object.freeze({
   apiBase: "https://gaex-oauth-api.gabrielonofc1.workers.dev",
   authorizeUrl: "https://gaexstudio.com.br/gaexid/",
-  clientId: "gaex_8y6R1TIsUPrTLkjWu3I0dTWaT9M8Le-8",
+  clientId: "gaex_TcZ75EgyJaVgh9rRdRawTOEkhW9hCkHR",
   redirectUri: "https://brazuuka.gaexstudio.com.br/",
   scopes: Object.freeze(["openid", "profile", "email"]),
   sessionKey: "brazuuka.gaexid.session.v1",
